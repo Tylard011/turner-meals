@@ -11,7 +11,7 @@
     --bg: #FDFAF6; --card: #FFFFFF; --border: #EDE8E0; --text: #1C1917; --muted: #78716C;
     --accent: #C2622D; --accent-light: #FDF0E8; --green: #3D6B44; --green-light: #EAF2EB;
     --blue: #2563A8; --blue-light: #EBF2FB; --smoke: #8B4513; --smoke-light: #FDF3EC;
-    --meatless: #6B45A8; --meatless-light: #F3EEFB; --pork: #9B2335; --pork-light: #FDEEF0;
+    --pork: #9B2335; --pork-light: #FDEEF0; --gold: #8B6914; --gold-light: #FDF8EC;
     --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,19 +31,16 @@
   .glance-grid { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
   .glance-row { display: flex; align-items: center; gap: 0.7rem; background: var(--card); border-radius: 10px; padding: 0.7rem 0.9rem; box-shadow: var(--shadow); border: 1px solid var(--border); cursor: pointer; transition: transform 0.15s; color: inherit; }
   .glance-row:active { transform: scale(0.98); }
-  .glance-day { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; min-width: 38px; }
+  .glance-day { font-size: 0.7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; min-width: 32px; }
   .glance-meal { flex: 1; font-size: 0.9rem; font-weight: 500; }
   .glance-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
   .b-quick { background: #FEF3C7; color: #92400E; }
   .b-venison { background: var(--blue-light); color: var(--blue); }
   .b-chicken { background: var(--green-light); color: var(--green); }
-  .b-pork { background: var(--pork-light); color: var(--pork); }
+  .b-soup { background: var(--accent-light); color: var(--accent); }
+  .b-out { background: var(--border); color: var(--muted); }
   .b-free { background: var(--border); color: var(--muted); }
-  .b-soup { background: #EBF5FB; color: #1a5276; }
-  .b-fish { background: #EBF5FB; color: #1a5276; }
-  .b-out { background: #FDE8F5; color: #8B1A6B; }
-  .b-pasta { background: var(--meatless-light); color: var(--meatless); }
-  .b-smoke { background: var(--smoke-light); color: var(--smoke); }
+  .b-holiday { background: var(--gold-light); color: var(--gold); }
   .section-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 1.2rem 0 0.6rem; }
   .day-card { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: border-color 0.3s, box-shadow 0.3s; }
   .day-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); line-height: 1.2; }
@@ -56,11 +53,10 @@
   .event-note { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; color: var(--accent); font-weight: 500; margin-top: 0.4rem; background: var(--accent-light); padding: 3px 9px; border-radius: 20px; }
   .prep-note { font-size: 0.75rem; color: #4A7C59; background: var(--green-light); padding: 3px 9px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; margin-top: 0.4rem; font-weight: 500; }
   .thaw-note { font-size: 0.75rem; color: var(--blue); background: var(--blue-light); padding: 3px 9px; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; margin-top: 0.4rem; font-weight: 500; }
-  .recipe-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 5px 12px; background: var(--accent-light); border-radius: 8px; border: 1px solid #F0C4A8; }
-  .hold-note { background: var(--accent-light); border: 1px solid #F0C4A8; border-radius: 12px; padding: 0.7rem 1rem; font-size: 0.82rem; color: var(--accent); font-weight: 500; margin-bottom: 0.8rem; }
   .grocery-section { background: var(--card); border-radius: 14px; margin-bottom: 0.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
   .grocery-section-title { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding: 0.7rem 1rem 0.4rem; border-bottom: 1px solid var(--border); }
-  .grocery-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; transition: opacity 0.2s; }
+  .grocery-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; transition: opacity 0.2s; position: relative; }
+  .grocery-item:active { background: var(--bg); }
   .grocery-item.checked { opacity: 0.38; }
   .grocery-item.checked .g-name { text-decoration: line-through; }
   .g-check { width: 20px; height: 20px; border: 2px solid #D6D0C8; border-radius: 5px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.15s; }
@@ -71,6 +67,7 @@
   .add-input { flex: 1; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--text); padding: 0.3rem 0; outline: none; }
   .add-input::placeholder { color: var(--muted); }
   .add-btn { background: var(--accent); color: white; border: none; border-radius: 6px; width: 26px; height: 26px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .add-btn:active { opacity: 0.7; }
   .g-stocked { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
   .g-stocked:last-child { border-bottom: none; }
   .g-stocked.dynamic { cursor: pointer; }
@@ -82,9 +79,9 @@
   .reminder-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
   .reminder-time { font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
   .reminder-text { font-size: 0.87rem; font-weight: 500; color: var(--text); line-height: 1.3; }
-  .archive-note { background: var(--card); border-radius: 12px; padding: 1rem; border: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
   .week-archive-item { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; background: var(--card); border-radius: 10px; margin-bottom: 0.5rem; border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 0.87rem; font-weight: 500; }
   .week-archive-item span { font-size: 0.75rem; color: var(--muted); }
+  .archive-note { background: var(--card); border-radius: 12px; padding: 1rem; border: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
   .footer { text-align: center; font-size: 0.72rem; color: var(--muted); padding: 1.5rem 1rem 0; }
   .action-sheet { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-radius: 16px 16px 0 0; padding: 1rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); z-index: 1000; }
   .action-sheet.show { display: block; }
@@ -100,7 +97,7 @@
 </head>
 <body>
 <div class="header">
-  <div class="header-top"><h1>Turner Family Meals</h1><span class="header-week">Nov 7 – Nov 20</span></div>
+  <div class="header-top"><h1>Turner Family Meals</h1><span class="header-week">Nov 22 – Nov 28</span></div>
   <div class="sync-status" id="sync-status">Connecting...</div>
   <div class="tabs">
     <button class="tab active" onclick="showTab('menu',this)">🗓 Menu</button>
@@ -111,211 +108,142 @@
 </div>
 
 <div class="panel active" id="panel-menu">
-  <p class="section-label">Week 1 — Nov 7–14 — Quick Look</p>
+  <p class="section-label">Nov 22–28 — Quick Look</p>
   <div class="glance-grid">
-    <div class="glance-row" onclick="goToDay('sat7')"><div class="glance-day">Sat 7</div><div class="glance-meal">Air Fryer Chicken Hindquarters + Salad</div><span class="glance-badge b-chicken">🍗 Chicken</span></div>
-    <div class="glance-row" onclick="goToDay('sun8')"><div class="glance-day">Sun 8</div><div class="glance-meal">Potato Soup + Bread + Wilted Greens</div><span class="glance-badge b-soup">🥣 Crockpot</span></div>
-    <div class="glance-row" onclick="goToDay('mon9')"><div class="glance-day">Mon 9</div><div class="glance-meal">Fish Stick Tacos + Coleslaw + Fruit</div><span class="glance-badge b-fish">🐟 Tacos</span></div>
-    <div class="glance-row" onclick="goToDay('tue10')"><div class="glance-day">Tue 10</div><div class="glance-meal">Culver's</div><span class="glance-badge b-out">🍔 Eating Out</span></div>
-    <div class="glance-row" onclick="goToDay('wed11')"><div class="glance-day">Wed 11</div><div class="glance-meal">Mini Meatloaves + Baked Potatoes + Broccoli</div><span class="glance-badge b-venison">🥩 Venison</span></div>
-    <div class="glance-row" onclick="goToDay('thu12')"><div class="glance-day">Thu 12</div><div class="glance-meal">Tuna Ring (eat early)</div><span class="glance-badge b-fish">🐟 Tuna</span></div>
-    <div class="glance-row" onclick="goToDay('fri13')"><div class="glance-day">Fri 13</div><div class="glance-meal">Chili with Hot Dogs + Cornbread</div><span class="glance-badge b-venison">🌭 Venison</span></div>
-    <div class="glance-row" onclick="goToDay('sat14')"><div class="glance-day">Sat 14</div><div class="glance-meal">Open</div><span class="glance-badge b-free">⭐ Free</span></div>
-  </div>
-
-  <p class="section-label">Week 2 — Nov 15–20 — Quick Look</p>
-  <div class="glance-grid">
-    <div class="glance-row" onclick="goToDay('sun15')"><div class="glance-day">Sun 15</div><div class="glance-meal">Crockpot Chicken &amp; Stuffing + Green Beans</div><span class="glance-badge b-chicken">🍗 Crockpot</span></div>
-    <div class="glance-row" onclick="goToDay('mon16')"><div class="glance-day">Mon 16</div><div class="glance-meal">Chorizo Taco Wheels &amp; Cheese</div><span class="glance-badge b-pasta">🌮 Pasta</span></div>
-    <div class="glance-row" onclick="goToDay('tue17')"><div class="glance-day">Tue 17</div><div class="glance-meal">Philly Cheesesteaks (Stew Meat)</div><span class="glance-badge b-venison">🥩 Sous Vide</span></div>
-    <div class="glance-row" onclick="goToDay('wed18')"><div class="glance-day">Wed 18</div><div class="glance-meal">Indian Chicken over Rice</div><span class="glance-badge b-chicken">🍛 Aldi Sauce</span></div>
-    <div class="glance-row" onclick="goToDay('thu19')"><div class="glance-day">Thu 19</div><div class="glance-meal">Open</div><span class="glance-badge b-free">⭐ Free</span></div>
-    <div class="glance-row" onclick="goToDay('fri20')"><div class="glance-day">Fri 20</div><div class="glance-meal">Open</div><span class="glance-badge b-free">⭐ Free</span></div>
+    <div class="glance-row" onclick="goToDay('sun22')"><div class="glance-day">Sun 22</div><div class="glance-meal">Chicken Queso Bake</div><span class="glance-badge b-chicken">🍗 Chicken</span></div>
+    <div class="glance-row" onclick="goToDay('mon23')"><div class="glance-day">Mon 23</div><div class="glance-meal">Tomato Basil Soup + Grilled Cheese</div><span class="glance-badge b-soup">🍅 Soup Night</span></div>
+    <div class="glance-row" onclick="goToDay('tue24')"><div class="glance-day">Tue 24</div><div class="glance-meal">Egg Roll in a Bowl · Turkey into Brine</div><span class="glance-badge b-venison">🥩 Venison</span></div>
+    <div class="glance-row" onclick="goToDay('wed25')"><div class="glance-day">Wed 25</div><div class="glance-meal">Thanksgiving Supper at the In-Laws</div><span class="glance-badge b-out">🚗 Out</span></div>
+    <div class="glance-row" onclick="goToDay('thu26')"><div class="glance-day">Thu 26</div><div class="glance-meal">Thanksgiving Lunch — Hosting</div><span class="glance-badge b-holiday">🦃 Thanksgiving</span></div>
+    <div class="glance-row" onclick="goToDay('fri27')"><div class="glance-day">Fri 27</div><div class="glance-meal">Open — Dad &amp; Tracy dinner (Fri or Sat)</div><span class="glance-badge b-free">⭐ TBD</span></div>
+    <div class="glance-row" onclick="goToDay('sat28')"><div class="glance-day">Sat 28</div><div class="glance-meal">Open — Dad &amp; Tracy dinner (Fri or Sat)</div><span class="glance-badge b-free">⭐ TBD</span></div>
   </div>
 
   <p class="section-label">Daily Detail</p>
 
-  <div class="day-card" id="sat7">
-    <div class="day-name">Saturday</div><div class="day-date">November 7 — Today</div>
-    <div class="day-meal-name">Air Fryer Chicken Hindquarters + Salad Kit</div>
-    <div class="badges-row"><span class="badge b-chicken">🍗 Hindquarters</span></div>
+  <div class="day-card" id="sun22">
+    <div class="day-name">Sunday</div><div class="day-date">November 22</div>
+    <div class="day-meal-name">Chicken Queso Bake</div>
+    <div class="badges-row"><span class="badge b-chicken">Chicken breast</span></div>
     <div class="day-detail">
-      <strong>Method:</strong> Season · air fry until the juices run clear and the thickest part reads 165°F · start from thawed if you can<br>
-      <strong>Side:</strong> Salad kit<br>
-      <strong>From freezer:</strong> 1 pack chicken hindquarters
+      <strong>Ingredients:</strong> Chicken breast · Rotel · Black beans · Canned corn · Velveeta · Taco seasoning<br>
+      <strong>Method:</strong> Layer chicken in a baking dish · Mix Rotel, black beans, corn, cubed Velveeta and taco seasoning · Pour over the chicken · Bake at 375°F for 35–40 minutes until the chicken is cooked through and the cheese is bubbly<br>
+      <strong>Note:</strong> Chicken must be thawed. In a hurry, a 1.5 lb bag thaws in cold water in about 45–60 minutes.
     </div>
   </div>
 
-  <div class="day-card" id="sun8">
-    <div class="day-name">Sunday</div><div class="day-date">November 8</div>
-    <div class="day-meal-name">Outback-Style Potato Soup + Good Bread + Wilted Greens</div>
-    <div class="badges-row"><span class="badge b-soup">🥣 Crockpot</span></div>
+  <div class="day-card" id="mon23">
+    <div class="day-name">Monday</div><div class="day-date">November 23</div>
+    <div class="day-meal-name">Tomato Basil Soup + Grilled Cheese</div>
+    <div class="badges-row"><span class="badge b-soup">🍅 Home-canned soup</span></div>
     <div class="day-detail">
-      <strong>Soup:</strong> 30 oz bag frozen shredded hash browns + 3 cans (14 oz) chicken broth + 1 can cream of chicken soup + ½ cup chopped onion + ¼ tsp pepper · crockpot on low 6–8 hours (start around 10–11 AM) · stir in 1 package softened full-fat cream cheese for the last hour<br>
-      <strong>Stovetop:</strong> Simmer until the potatoes are soft, then add the cream cheese · about 1 hour total<br>
-      <strong>Lumps:</strong> Soften the cream cheese and whisk it with a ladle of hot soup before stirring it in<br>
-      <strong>Toppings:</strong> Shredded cheddar · sour cream · bacon bits · green onions<br>
-      <strong>Wilted greens:</strong> Garlic in a little oil or bacon fat · add the kale with a splash of chicken broth and a pinch of salt · cover 3–5 minutes · finish with lemon or vinegar<br>
-      <strong>Side:</strong> Good bread
+      <strong>Soup:</strong> Home-canned tomato basil soup, heated through<br>
+      <strong>Grilled cheese:</strong> Sourdough · sliced Colby Jack · butter both sides · cast iron until golden
     </div>
-    <div><a class="recipe-link" href="https://pearls-handcuffs-happyhour.blogspot.com/2011/03/outback-aint-got-nothin-on-me.html" target="_blank">📖 Potato Soup Recipe →</a></div>
+    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Monday night: thaw 1 lb ground venison for Tuesday</span></div>
   </div>
 
-  <div class="day-card" id="mon9">
-    <div class="day-name">Monday</div><div class="day-date">November 9</div>
-    <div class="day-meal-name">Fish Stick Tacos + Coleslaw + Fruit</div>
-    <div class="badges-row"><span class="badge b-fish">🐟 Fish sticks</span><span class="badge b-quick">⚡ Quick</span></div>
+  <div class="day-card" id="tue24">
+    <div class="day-name">Tuesday</div><div class="day-date">November 24 — no dance tonight</div>
+    <div class="day-meal-name">Egg Roll in a Bowl</div>
+    <div class="badges-row"><span class="badge b-venison">Ground venison</span><span class="badge b-quick">⚡ One pan</span></div>
     <div class="day-detail">
-      <strong>Method:</strong> Bake or air fry the fish sticks · warm tortillas · top with coleslaw and a taco sauce<br>
-      <strong>Sides:</strong> Fruit
+      <strong>Per 1 lb venison + 14 oz coleslaw mix:</strong> 3 Tbsp soy sauce · 1 Tbsp sesame oil · 1 Tbsp jarred minced garlic · 1 tsp ground ginger or 1 Tbsp fresh grated · 1 Tbsp rice vinegar (optional) · ½ tsp black pepper · green onions to finish<br>
+      <strong>Method:</strong> Brown the venison and drain · Add garlic and ginger, 1 minute · Add coleslaw mix and soy sauce, 5–7 minutes until soft · Stir in sesame oil and vinegar at the end<br>
+      <strong>Serve:</strong> Over Minute rice · Sweet and sour sauce drizzle for the girls' bowls · No added salt, the soy sauce covers it
     </div>
+    <div style="margin-top:0.5rem"><span class="prep-note">🦃 Tonight: put the turkey in the brine (confirm it is fully thawed, including the cavity; keep it under 40°F)</span></div>
   </div>
 
-  <div class="day-card" id="tue10">
-    <div class="day-name">Tuesday</div><div class="day-date">November 10</div>
-    <div class="day-meal-name">Culver's 🍔</div>
-    <div class="badges-row"><span class="badge b-out">Eating out</span></div>
-    <div class="day-detail">No cooking tonight.</div>
-    <div style="margin-top:0.5rem"><span class="event-note">💃 Teagan Dance 5:00–6:15 PM CT</span></div>
-    <div style="margin-top:0.4rem"><span class="event-note">🍔 Culvers Night 4–8 PM CT</span></div>
-  </div>
-
-  <div class="day-card" id="wed11">
-    <div class="day-name">Wednesday</div><div class="day-date">November 11</div>
-    <div class="day-meal-name">Mini Meatloaves + Baked Potatoes + Broccoli</div>
-    <div class="badges-row"><span class="badge b-venison">Ground venison</span></div>
+  <div class="day-card" id="wed25">
+    <div class="day-name">Wednesday</div><div class="day-date">November 25 — no school</div>
+    <div class="day-meal-name">Thanksgiving Supper at the In-Laws</div>
+    <div class="badges-row"><span class="badge b-out">🚗 Out</span></div>
     <div class="day-detail">
-      <strong>Potatoes first:</strong> 400°F · about 1 hour<br>
-      <strong>Mini meatloaves:</strong> Mix and press into a cupcake tin · bake 375°F for 20–25 min until they read 160°F inside<br>
-      <strong>Sides:</strong> Baked potatoes with toppings · frozen broccoli<br>
-      <strong>From freezer:</strong> Ground venison (1 chub) · frozen broccoli
+      Nothing to cook at home tonight.
     </div>
-    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Thaw ground venison Tuesday night</span></div>
+    <div style="margin-top:0.5rem"><span class="prep-note">🦃 Before you leave: take the turkey out of the brine, rinse it, pat it very dry, and set it uncovered on a rack or tray in the fridge overnight</span></div>
+    <div style="margin-top:0.4rem"><span class="event-note">📅 Kinsley flu shot 1:30–2:30 PM</span></div>
   </div>
 
-  <div class="day-card" id="thu12">
-    <div class="day-name">Thursday</div><div class="day-date">November 12 — Eat early</div>
-    <div class="day-meal-name">Tuna Ring</div>
-    <div class="badges-row"><span class="badge b-fish">🐟 Tuna</span><span class="badge b-quick">⚡ Quick</span></div>
+  <div class="day-card" id="thu26">
+    <div class="day-name">Thursday</div><div class="day-date">November 26 — Thanksgiving, hosting about 7–8</div>
+    <div class="day-meal-name">Thanksgiving Lunch at Home</div>
+    <div class="badges-row"><span class="badge b-holiday">🦃 Turkey at noon</span></div>
     <div class="day-detail">
-      <strong>Filling:</strong> Tuna + mayo + peas and carrots + shredded cheese rolled in crescent dough · bake until golden<br>
-      <strong>Sides:</strong> None<br>
-      <strong>Timing:</strong> Dinner done before you leave
-    </div>
-    <div style="margin-top:0.5rem"><span class="event-note">📅 PTO Meeting 6:30–7 PM CT · Hiawatha Elementary</span></div>
-    <div style="margin-top:0.4rem"><span class="event-note">🎭 Teagan's play</span></div>
-  </div>
-
-  <div class="day-card" id="fri13">
-    <div class="day-name">Friday</div><div class="day-date">November 13</div>
-    <div class="day-meal-name">Chili with Sliced Venison Hot Dogs + Cornbread</div>
-    <div class="badges-row"><span class="badge b-venison">Venison hot dogs</span></div>
-    <div class="day-detail">
-      <strong>Chili:</strong> Home-canned chili base + chili beans + diced tomatoes + chili seasoning + sliced venison hot dogs · simmer until thick<br>
-      <strong>Topping:</strong> Shredded cheese + sour cream<br>
-      <strong>Side:</strong> Cornbread from the mix<br>
-      <strong>From freezer/pantry:</strong> Venison hot dogs · chili base (1 quart)
+      <strong>Turkey:</strong> Season lightly (the brine already salted it) · Oven at 325°F · Roughly 13 min per lb unstuffed, about 3 hours for a 14 lb bird · In the oven around 8:00–8:30 AM for a noon meal · Pull at 165°F in the thickest part of the thigh · Rest 30–45 minutes before carving<br>
+      <strong>Gravy (while the turkey rests):</strong> Butter + flour roux · whisk in pan drippings and unsalted broth · taste before adding any salt<br>
+      <strong>You're making:</strong> Turkey, gravy and corn casserole (Jiffy mix, creamed corn, canned corn, sour cream, butter, eggs)<br>
+      <strong>Guests bring:</strong> Sides and dessert<br>
+      <strong>Salad kit:</strong> From Sam's<br>
+      <strong>Dinner:</strong> Turkey sandwiches or leftovers, no cooking
     </div>
   </div>
 
-  <div class="day-card" id="sat14">
-    <div class="day-name">Saturday</div><div class="day-date">November 14</div>
-    <div class="day-meal-name">Open</div>
-    <div class="badges-row"><span class="badge b-free">Free night</span></div>
-    <div class="day-detail">Nothing planned yet.</div>
-    <div style="margin-top:0.5rem"><span class="event-note">🎂 Tammy's Birthday 1 PM CT</span></div>
-    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Move 2 bags chicken breast to the fridge for Sunday's crockpot</span></div>
-  </div>
-
-  <div class="day-card" id="sun15">
-    <div class="day-name">Sunday</div><div class="day-date">November 15</div>
-    <div class="day-meal-name">Crockpot Chicken &amp; Stuffing + Frozen Green Beans</div>
-    <div class="badges-row"><span class="badge b-chicken">🍗 Chicken breast</span><span class="badge b-quick">🥘 Crockpot</span></div>
+  <div class="day-card" id="fri27">
+    <div class="day-name">Friday</div><div class="day-date">November 27 — no school</div>
+    <div class="day-meal-name">Open — Dinner for Dad &amp; Tracy (Fri or Sat)</div>
+    <div class="badges-row"><span class="badge b-free">⭐ TBD</span></div>
     <div class="day-detail">
-      <strong>Layer:</strong> 4 thawed boneless skinless chicken breasts (about 2.5 lbs) in a single layer · 2 cans cream of chicken soup · swirl in ½ cup sour cream · ¼ cup diced onion + 1 Tbsp dried parsley<br>
-      <strong>Topping:</strong> 6 oz box chicken stuffing mix tossed with ¼ cup melted butter<br>
-      <strong>Cook:</strong> Low 6–7 hours or high 3–4 hours · uncover the last 45 min if you want the stuffing firmer<br>
-      <strong>Note:</strong> Chicken must be thawed, not frozen<br>
-      <strong>Side:</strong> Frozen green beans
-    </div>
-    <div><a class="recipe-link" href="https://www.tastesoflizzyt.com/crockpot-chicken-and-stuffing/" target="_blank">📖 Recipe →</a></div>
-  </div>
-
-  <div class="day-card" id="mon16">
-    <div class="day-name">Monday</div><div class="day-date">November 16</div>
-    <div class="day-meal-name">Chorizo Taco Wheels &amp; Cheese</div>
-    <div class="badges-row"><span class="badge b-pasta">🌮 Pasta</span><span class="badge b-pork">Chorizo</span></div>
-    <div class="day-detail">
-      <strong>Method:</strong> Kate has the recipe · chorizo replaces the ground venison, so drain it well and skip or halve the taco seasoning<br>
-      <strong>Note:</strong> The can of tomato soup cooks into the dish with the pasta. It is not a side soup.<br>
-      <strong>From freezer:</strong> 1 chorizo chub
+      <strong>Day not picked yet.</strong><br>
+      <strong>Ideas on the table:</strong> Leftover turkey with new sides · a venison centerpiece (sous vide backstrap at 131°F, seared in cast iron) · sushi practice (California roll with imitation crab, plus a veggie roll with cucumber, avocado, shredded carrot and cream cheese)
     </div>
   </div>
 
-  <div class="day-card" id="tue17">
-    <div class="day-name">Tuesday</div><div class="day-date">November 17</div>
-    <div class="day-meal-name">Philly Cheesesteaks with Stew Meat</div>
-    <div class="badges-row"><span class="badge b-venison">Venison stew meat</span><span class="badge b-smoke">🔥 Sous Vide + Cast Iron</span></div>
+  <div class="day-card" id="sat28">
+    <div class="day-name">Saturday</div><div class="day-date">November 28</div>
+    <div class="day-meal-name">Open — Dinner for Dad &amp; Tracy (Fri or Sat)</div>
+    <div class="badges-row"><span class="badge b-free">⭐ TBD</span></div>
     <div class="day-detail">
-      <strong>Sous vide:</strong> Season and bag the stew meat, then cook it tender (pick the time and temp for your cut) · chill if cooking ahead<br>
-      <strong>Cast iron:</strong> Pat dry · sear hard in batches · sauté peppers and onions in the same pan · chop the meat and toss it back in<br>
-      <strong>Build:</strong> Hoagie rolls · provolone · broil 1–2 min to melt<br>
-      <strong>Note:</strong> Hoagie rolls and peppers are on next week's shopping list
+      If dinner is Saturday, the wreath class ends at 11:30 AM, which leaves the afternoon to cook.
     </div>
-    <div style="margin-top:0.5rem"><span class="event-note">💃 Teagan Dance 5:00–6:15 PM CT · dinner after</span></div>
-    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Thaw stew meat Monday night</span></div>
+    <div style="margin-top:0.5rem"><span class="event-note">📅 Wreath class with Ally 9:00–11:30 AM, Kingston's Steakhouse</span></div>
   </div>
 
-  <div class="day-card" id="wed18">
-    <div class="day-name">Wednesday</div><div class="day-date">November 18</div>
-    <div class="day-meal-name">Indian Chicken over Rice</div>
-    <div class="badges-row"><span class="badge b-chicken">🍗 Chicken breast</span></div>
+  <p class="section-label">Queued for the Week After Thanksgiving</p>
+  <div class="day-card">
+    <div class="day-meal-name">Coming up (Nov 29 – Dec 5)</div>
     <div class="day-detail">
-      <strong>Method:</strong> Cook the chicken breast, cut it into pieces, and simmer it in the Aldi Indian simmer sauce<br>
-      <strong>Serve:</strong> Over Minute rice with naan<br>
-      <strong>From freezer/pantry:</strong> 1 bag chicken breast · naan · Minute rice
+      🐟 Tuna &amp; noodles · last made July 20<br>
+      🍗 Shake &amp; Bake chicken
     </div>
-    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Thaw 1 bag chicken breast Tuesday night</span></div>
   </div>
 
-  <div class="day-card" id="thu19">
-    <div class="day-name">Thursday</div><div class="day-date">November 19</div>
-    <div class="day-meal-name">Open</div>
-    <div class="badges-row"><span class="badge b-free">Free night</span></div>
-    <div class="day-detail">Nothing planned yet.</div>
-  </div>
-
-  <div class="day-card" id="fri20">
-    <div class="day-name">Friday</div><div class="day-date">November 20</div>
-    <div class="day-meal-name">Open</div>
-    <div class="badges-row"><span class="badge b-free">Free night</span></div>
-    <div class="day-detail">Nothing planned yet.</div>
+  <p class="section-label">Lunch Ideas This Week</p>
+  <div class="day-card">
+    <div class="day-meal-name">Rotation — pick any day</div>
+    <div class="day-detail">
+      🥪 Deli meat sandwiches<br>
+      🦃 Turkey sandwiches from the Thanksgiving leftovers<br>
+      🌯 Deli meat wraps<br>
+      🫓 Quesadillas<br>
+      🥯 Mini bagels with toppings<br>
+      🧀 Cottage cheese + snack packs + fruit<br>
+      🥦 Veggies with dill dip
+    </div>
   </div>
 </div>
 
 <div class="panel" id="panel-grocery">
-  <p class="section-label">Shopping List — Nov 7–20</p>
-  <div class="hold-note">Held for next week: hoagie rolls and peppers (Tuesday's Philly cheesesteaks)</div>
+  <p class="section-label">Shopping List — Nov 22–28</p>
   <div id="grocery-list-container"><div class="loading">Loading list...</div></div>
 </div>
 
 <div class="panel" id="panel-reminders">
   <p class="section-label">Reminders</p>
-  <div class="reminder-card"><div class="reminder-icon">🍲</div><div><div class="reminder-time">Sun Nov 8 — 10–11 AM</div><div class="reminder-text">Start the crockpot potato soup on low · add the softened cream cheese for the last hour · wilt the kale before dinner</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Tue Nov 10 — Tonight</div><div class="reminder-text">Thaw ground venison for Wednesday's mini meatloaves</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🥔</div><div><div class="reminder-time">Wed Nov 11 — Start by 5 PM</div><div class="reminder-text">Baked potatoes go in first (about 1 hour at 400°F) · mini meatloaves 20–25 min at 375°F</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">⏰</div><div><div class="reminder-time">Thu Nov 12 — Eat early</div><div class="reminder-text">Tuna ring ready before you leave · PTO meeting 6:30 PM · Teagan's play</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🌶</div><div><div class="reminder-time">Fri Nov 13 — Afternoon</div><div class="reminder-text">Start the chili so it can simmer · cornbread from the mix</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Sat Nov 14 — Morning</div><div class="reminder-text">Move 2 bags chicken breast to the fridge so it is thawed for Sunday's crockpot</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🍗</div><div><div class="reminder-time">Sun Nov 15 — About 11 AM</div><div class="reminder-text">Crockpot chicken and stuffing on low 6–7 hours</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Mon Nov 16 — Tonight</div><div class="reminder-text">Thaw the stew meat for Tuesday's Philly cheesesteaks · buy hoagie rolls and peppers this week</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Tue Nov 17 — Tonight</div><div class="reminder-text">Thaw 1 bag chicken breast for Wednesday's Indian chicken</div></div></div>
+  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;">Site reminders only. Nothing is pushed to the calendar this week.</p>
+  <div class="reminder-card"><div class="reminder-icon">🛒</div><div><div class="reminder-time">Sun Nov 22 — Today</div><div class="reminder-text">Buy Rotel, black beans and canned corn for tonight's chicken queso bake</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Mon Nov 23 — Tonight</div><div class="reminder-text">Thaw 1 lb ground venison for Tuesday's egg roll in a bowl</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🦃</div><div><div class="reminder-time">Tue Nov 24 — Evening</div><div class="reminder-text">Put the turkey in the brine. Check that it is fully thawed, including the cavity, and keep it under 40°F</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🦃</div><div><div class="reminder-time">Wed Nov 25 — Before leaving for the in-laws</div><div class="reminder-text">Take the turkey out of the brine, rinse, pat very dry, and set it uncovered in the fridge overnight</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🔥</div><div><div class="reminder-time">Thu Nov 26 — Morning</div><div class="reminder-text">Season the turkey lightly and get it in the oven at 325°F around 8:00–8:30 AM for a noon meal. Pull at 165°F in the thigh and rest 30–45 minutes while you make the gravy</div></div></div>
 </div>
 
 <div class="panel" id="panel-archive">
   <p class="section-label">Past weeks</p>
-  <div class="week-archive-item">Nov 7–20, 2026 <span>Current ↑</span></div>
-  <div class="week-archive-item">Week of Nov 1, 2026 <span>Previous</span></div>
+  <div class="week-archive-item">Nov 22–28, 2026 <span>Current ↑</span></div>
+  <div class="week-archive-item">Nov 7–20, 2026 <span>Previous</span></div>
+  <div class="week-archive-item">Week of Nov 1, 2026 <span>Earlier</span></div>
   <div class="archive-note">Earlier weeks coming soon.</div>
   <div class="footer">Turner Family Meal Planning · Updated by Claude weekly</div>
 </div>
@@ -329,72 +257,179 @@
 </div>
 
 <script>
-const DB_URL='https://turner-meals-default-rtdb.firebaseio.com';
-const WEEK_KEY='week_nov7_2026';
-const BASE_ITEMS={
-  'Aldi':[
-    {name:'Indian simmer sauce',note:'Wed Nov 18 Indian chicken'},
-    {name:'Shredded cheddar',note:'Potato soup, chili, tuna ring'},
-    {name:'Good bread',note:'Sun Nov 8 potato soup'},
-    {name:'Chicken broth (about 42 oz)',note:'Sun Nov 8 potato soup'},
-    {name:'Hash browns (30 oz bag)',note:'Sun Nov 8 potato soup'},
-    {name:'Cream cheese',note:'Sun Nov 8 potato soup'},
-    {name:'Cream of chicken soup x 2',note:'Crockpot chicken and stuffing (your spare covers the potato soup)'},
-    {name:'Fish sticks',note:'Mon Nov 9 fish stick tacos'},
-    {name:'Coleslaw',note:'Mon Nov 9 fish stick tacos'},
-    {name:'Fruit',note:'Mon Nov 9 fish stick tacos'},
-    {name:'Crescent rolls',note:'Thu Nov 12 tuna ring'},
-    {name:'Frozen peas and carrots',note:'Thu Nov 12 tuna ring'},
-    {name:'Mayo',note:'Thu Nov 12 tuna ring'},
-    {name:'Chili beans',note:'Fri Nov 13 chili'},
-    {name:'Diced tomatoes',note:'Fri Nov 13 chili'},
-    {name:'Cornbread mix',note:'Fri Nov 13 chili side'},
-    {name:'Frozen green beans',note:'Sun Nov 15 crockpot chicken side'},
-    {name:'Butter tub',note:'Crockpot chicken and stuffing + general'},
-    {name:'Pasta',note:'Mon Nov 16 taco wheels'},
-    {name:'Can of tomato soup',note:'Mon Nov 16 taco wheels (cooks into the dish)'},
-  ]
+const DB_URL = 'https://turner-meals-default-rtdb.firebaseio.com';
+const WEEK_KEY = 'week/nov22_2026';
+
+const BASE_ITEMS = {
+  "Buy Today — Tonight's Queso": [
+    { name: "Rotel", note: "Sunday chicken queso bake" },
+    { name: "Black beans", note: "Sunday chicken queso bake" },
+    { name: "Canned corn (for queso)", note: "Sunday chicken queso bake" },
+  ],
+  "Sam's Club": [
+    { name: "Popcorn", note: "" },
+    { name: "Tortilla chips x2", note: "For work" },
+    { name: "Salad kit", note: "Thanksgiving day" },
+    { name: "Hawaiian rolls", note: "" },
+  ],
+  "Walmart": [
+    { name: "Fresh cucumber x3", note: "Sushi: California roll and veggie roll" },
+    { name: "Kikkoman rice vinegar 10 fl oz", note: "Sushi rice seasoning, also Tuesday egg roll in a bowl" },
+    { name: "Ocean's Halo sushi nori", note: "Sushi" },
+    { name: "Nishiki premium sushi rice 32 oz", note: "Sushi" },
+    { name: "Imitation crab x1 package", note: "California roll" },
+    { name: "Avocado x2", note: "Sushi" },
+    { name: "Shredded carrot", note: "Veggie roll" },
+    { name: "Bamboo rolling mat (if needed)", note: "Hand rolls don't need one" },
+  ],
+  "Everything Else": [
+    { name: "Basil paste", note: "" },
+    { name: "Sourdough loaf", note: "Monday grilled cheese" },
+    { name: "Bread", note: "" },
+    { name: "Sliced Colby Jack", note: "Monday grilled cheese" },
+    { name: "Unsalted chicken or turkey broth x2 cartons", note: "Thanksgiving gravy" },
+    { name: "Coleslaw mix", note: "Tuesday egg roll in a bowl" },
+    { name: "Fresh ginger", note: "Tuesday egg roll in a bowl" },
+    { name: "Sweet and sour sauce", note: "Tuesday, for the girls' bowls" },
+    { name: "Sour cream", note: "Thanksgiving corn casserole" },
+    { name: "Creamed corn", note: "Thanksgiving corn casserole" },
+    { name: "Canned corn (for corn casserole)", note: "Thanksgiving corn casserole" },
+    { name: "Jiffy mix", note: "Thanksgiving corn casserole" },
+    { name: "Eggs x2", note: "Thanksgiving corn casserole" },
+    { name: "Cinnamon rolls", note: "" },
+    { name: "Mint chocolate chip ice cream", note: "" },
+    { name: "Fruit", note: "" },
+    { name: "Veggies", note: "" },
+    { name: "Dill dip", note: "" },
+    { name: "Swedish Fish", note: "" },
+  ],
 };
-const BASE_STOCKED=[
-  {name:'Chicken hindquarters',tag:'freezer'},
-  {name:'Ground venison',tag:'freezer'},
-  {name:'Venison hot dogs',tag:'freezer'},
-  {name:'Chorizo',tag:'freezer'},
-  {name:'Venison stew meat',tag:'freezer'},
-  {name:'Chicken breast',tag:'freezer'},
-  {name:'Frozen broccoli',tag:'freezer'},
-  {name:'Chili base (1 quart)',tag:'pantry'},
-  {name:'Tuna (cans)',tag:'pantry'},
-  {name:'Chicken stuffing mix',tag:'pantry'},
-  {name:'Sour cream',tag:'pantry'},
-  {name:'Provolone',tag:'pantry'},
-  {name:'Naan + Minute rice',tag:'pantry'},
-  {name:'Tortillas + taco sauce',tag:'pantry'},
-  {name:'Chili seasoning + breadcrumbs',tag:'pantry'},
-  {name:'Green onions + bacon bits',tag:'pantry'},
+
+const BASE_STOCKED = [
+  { name: "Ground venison", tag: "freezer" },
+  { name: "Chicken breast", tag: "freezer" },
+  { name: "Home-canned tomato basil soup", tag: "pantry" },
+  { name: "Velveeta", tag: "pantry" },
+  { name: "Taco seasoning", tag: "pantry" },
+  { name: "Soy sauce + sesame oil", tag: "pantry" },
+  { name: "Butter", tag: "pantry" },
+  { name: "Flour", tag: "pantry" },
+  { name: "Block cream cheese", tag: "pantry" },
 ];
-let state={checked:{},extras:{},stocked:{},removed:{}};
-let activeItemKey=null,activeItemEl=null,longPressTimer=null;
-function setStatus(msg,cls){const el=document.getElementById('sync-status');el.textContent=msg;el.className='sync-status '+(cls||'');}
-async function fbGet(){try{const r=await fetch(`${DB_URL}/${WEEK_KEY}.json`);return await r.json();}catch(e){return null;}}
-async function fbPatch(path,data){try{await fetch(`${DB_URL}/${WEEK_KEY}/${path}.json`,{method:'PATCH',body:JSON.stringify(data)});}catch(e){}}
-async function fbDelete(path){try{await fetch(`${DB_URL}/${WEEK_KEY}/${path}.json`,{method:'DELETE'});}catch(e){}}
-async function loadAndRender(){setStatus('Syncing...','syncing');const remote=await fbGet();if(remote){state.checked=remote.checked||{};state.extras=remote.extras||{};state.stocked=remote.stocked||{};state.removed=remote.removed||{};}renderGroceryList();setStatus('✓ Synced','synced');setInterval(async()=>{const r=await fbGet();if(r){state.checked=r.checked||{};state.extras=r.extras||{};state.stocked=r.stocked||{};state.removed=r.removed||{};renderGroceryList();}},10000);}
-function itemKey(s,n){return(s+'_'+n).replace(/[^a-zA-Z0-9_]/g,'_');}
-function sectionEmoji(s){const map={'Aldi':'🛒','Other':'➕'};return map[s]||'📦';}
-function renderItem(section,nameOrId,note,isExtra,displayName){const key=isExtra?'extra_'+nameOrId:itemKey(section,nameOrId);const isChecked=!!state.checked[key];const name=displayName||nameOrId;const noteHtml=note?`<div class="g-note">${note}</div>`:'';return`<div class="grocery-item${isChecked?' checked':''}" data-key="${key}" data-name="${name.replace(/"/g,'&quot;')}" data-extra="${isExtra?nameOrId:''}" data-section="${section}" onclick="toggleItem(this)" ontouchstart="startLongPress(this)" ontouchend="cancelLongPress()" ontouchmove="cancelLongPress()" onmousedown="startLongPress(this)" onmouseup="cancelLongPress()" onmouseleave="cancelLongPress()"><div class="g-check">${isChecked?'✓':''}</div><div><div class="g-name">${name}</div>${noteHtml}</div></div>`;}
-function renderGroceryList(){const container=document.getElementById('grocery-list-container');let html='';for(const[section,items]of Object.entries(BASE_ITEMS)){const visibleItems=items.filter(i=>!state.removed[itemKey(section,i.name)]);const sectionExtras=Object.entries(state.extras).filter(([id,e])=>e.section===section);if(visibleItems.length===0&&sectionExtras.length===0)continue;html+=`<div class="grocery-section"><div class="grocery-section-title">${sectionEmoji(section)} ${section}</div>`;const allItems=[...visibleItems.map(i=>({key:itemKey(section,i.name),html:renderItem(section,i.name,i.note,false)})),...sectionExtras.map(([id,e])=>({key:'extra_'+id,html:renderItem('extra',id,'',true,e.name)}))];for(const item of[...allItems.filter(i=>!state.checked[i.key]),...allItems.filter(i=>state.checked[i.key])])html+=item.html;html+=`<div class="add-row"><input class="add-input" type="text" placeholder="Add to ${section}..." data-section="${section}" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;}
-const uncatItems=Object.entries(state.extras).filter(([id,e])=>e.section==='Other').map(([id,e])=>({key:'extra_'+id,html:renderItem('extra',id,'',true,e.name)}));html+=`<div class="grocery-section"><div class="grocery-section-title">➕ Other / Extras</div>`;for(const item of[...uncatItems.filter(i=>!state.checked[i.key]),...uncatItems.filter(i=>state.checked[i.key])])html+=item.html;html+=`<div class="add-row"><input class="add-input" type="text" placeholder="Add anything else..." data-section="Other" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;html+=`<div class="grocery-section"><div class="grocery-section-title">✅ Already stocked</div>`;for(const item of BASE_STOCKED)html+=`<div class="g-stocked"><span>${item.name}</span><span class="g-tag ${item.tag==='freezer'?'t-freezer':'t-pantry'}">${item.tag}</span></div>`;for(const[id,s]of Object.entries(state.stocked))html+=`<div class="g-stocked dynamic" onclick="removeFromStocked('${id}')"><span>${s.name}</span><span class="g-tag t-moved">moved ✕</span></div>`;html+=`</div>`;container.innerHTML=html;}
-async function toggleItem(el){if(longPressTimer)return;const key=el.dataset.key,isChecked=el.classList.contains('checked');if(isChecked){delete state.checked[key];}else{state.checked[key]=true;}renderGroceryList();setStatus('Saving...','syncing');if(isChecked){await fbDelete(`checked/${key}`);}else{await fbPatch('checked',{[key]:true});}setStatus('✓ Synced','synced');}
-async function addItem(input){const val=input.value.trim();if(!val)return;const section=input.dataset.section||'Other',id=Date.now().toString();setStatus('Saving...','syncing');state.extras[id]={name:val,section};await fbPatch('extras',{[id]:{name:val,section}});input.value='';renderGroceryList();setStatus('✓ Synced','synced');}
-function startLongPress(el){cancelLongPress();longPressTimer=setTimeout(()=>{longPressTimer=null;activeItemEl=el;activeItemKey=el.dataset.key;document.getElementById('action-sheet-title').textContent=el.dataset.name;document.getElementById('action-sheet').classList.add('show');document.getElementById('overlay').classList.add('show');},600);}
-function cancelLongPress(){if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null;}}
-function closeActionSheet(){document.getElementById('action-sheet').classList.remove('show');document.getElementById('overlay').classList.remove('show');activeItemKey=null;activeItemEl=null;}
-async function moveToStocked(){if(!activeItemEl)return;const name=activeItemEl.dataset.name,key=activeItemEl.dataset.key,extraId=activeItemEl.dataset.extra,id=Date.now().toString();setStatus('Saving...','syncing');state.stocked[id]={name};await fbPatch('stocked',{[id]:{name}});if(extraId){delete state.extras[extraId];await fbDelete(`extras/${extraId}`);}else{state.removed[key]=true;await fbPatch('removed',{[key]:true});}delete state.checked[key];await fbDelete(`checked/${key}`);closeActionSheet();renderGroceryList();setStatus('✓ Synced','synced');}
-async function deleteItem(){if(!activeItemEl)return;const key=activeItemEl.dataset.key,extraId=activeItemEl.dataset.extra;setStatus('Saving...','syncing');if(extraId){delete state.extras[extraId];await fbDelete(`extras/${extraId}`);}else{state.removed[key]=true;await fbPatch('removed',{[key]:true});}delete state.checked[key];await fbDelete(`checked/${key}`);closeActionSheet();renderGroceryList();setStatus('✓ Synced','synced');}
-async function removeFromStocked(id){if(!confirm('Move back to shopping list?'))return;delete state.stocked[id];await fbDelete(`stocked/${id}`);renderGroceryList();}
-function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('panel-'+id).classList.add('active');btn.classList.add('active');window.scrollTo(0,0);}
-function goToDay(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('panel-menu').classList.add('active');document.querySelector('.tab').classList.add('active');const card=document.getElementById(id);if(!card)return;setTimeout(()=>{const top=card.getBoundingClientRect().top+window.scrollY-document.querySelector('.header').offsetHeight-12;window.scrollTo({top,behavior:'smooth'});card.style.borderColor='#C2622D';card.style.boxShadow='0 0 0 3px rgba(194,98,45,0.15)';setTimeout(()=>{card.style.borderColor='';card.style.boxShadow='';},1400);},50);}
+
+let state = { checked: {}, extras: {}, stocked: {}, removed: {} };
+let activeItemKey = null, activeItemEl = null, longPressTimer = null;
+
+function setStatus(msg, cls) { const el = document.getElementById('sync-status'); el.textContent = msg; el.className = 'sync-status ' + (cls || ''); }
+async function fbGet() { try { const r = await fetch(`${DB_URL}/${WEEK_KEY}.json`); return await r.json(); } catch(e) { return null; } }
+async function fbPatch(path, data) { try { await fetch(`${DB_URL}/${WEEK_KEY}/${path}.json`, { method: 'PATCH', body: JSON.stringify(data) }); } catch(e) {} }
+async function fbDelete(path) { try { await fetch(`${DB_URL}/${WEEK_KEY}/${path}.json`, { method: 'DELETE' }); } catch(e) {} }
+
+function isAnyInputFocused() {
+  const focused = document.activeElement;
+  return focused && focused.classList.contains('add-input');
+}
+
+async function loadAndRender() {
+  setStatus('Syncing...', 'syncing');
+  const remote = await fbGet();
+  if (remote) { state.checked = remote.checked || {}; state.extras = remote.extras || {}; state.stocked = remote.stocked || {}; state.removed = remote.removed || {}; }
+  renderGroceryList(); setStatus('✓ Synced', 'synced');
+  setInterval(async () => {
+    if (isAnyInputFocused()) return;
+    const r = await fbGet();
+    if (r) { state.checked = r.checked || {}; state.extras = r.extras || {}; state.stocked = r.stocked || {}; state.removed = r.removed || {}; renderGroceryList(); }
+  }, 10000);
+}
+
+function itemKey(s, n) { return (s + '_' + n).replace(/[^a-zA-Z0-9_]/g, '_'); }
+
+function renderGroceryList() {
+  const container = document.getElementById('grocery-list-container');
+  let html = '';
+  for (const [section, items] of Object.entries(BASE_ITEMS)) {
+    const visibleItems = items.filter(i => !state.removed[itemKey(section, i.name)]);
+    const sectionExtras = Object.entries(state.extras).filter(([id, e]) => e.section === section);
+    if (visibleItems.length === 0 && sectionExtras.length === 0) continue;
+    html += `<div class="grocery-section"><div class="grocery-section-title">${sectionEmoji(section)} ${section}</div>`;
+    const allItems = [
+      ...visibleItems.map(i => ({ key: itemKey(section, i.name), html: renderItem(section, i.name, i.note, false) })),
+      ...sectionExtras.map(([id, e]) => ({ key: 'extra_' + id, html: renderItem('extra', id, '', true, e.name) }))
+    ];
+    for (const item of [...allItems.filter(i => !state.checked[i.key]), ...allItems.filter(i => state.checked[i.key])]) html += item.html;
+    html += `<div class="add-row"><input class="add-input" type="text" placeholder="Add to ${section.replace(/"/g, '')}..." data-section="${section.replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;
+  }
+  const uncatItems = Object.entries(state.extras).filter(([id, e]) => e.section === 'Other').map(([id, e]) => ({ key: 'extra_' + id, html: renderItem('extra', id, '', true, e.name) }));
+  html += `<div class="grocery-section"><div class="grocery-section-title">➕ Other / Extras</div>`;
+  for (const item of [...uncatItems.filter(i => !state.checked[i.key]), ...uncatItems.filter(i => state.checked[i.key])]) html += item.html;
+  html += `<div class="add-row"><input class="add-input" type="text" placeholder="Add anything else..." data-section="Other" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;
+  html += `<div class="grocery-section"><div class="grocery-section-title">✅ Already stocked — no need to buy</div>`;
+  for (const item of BASE_STOCKED) html += `<div class="g-stocked"><span>${item.name}</span><span class="g-tag ${item.tag === 'freezer' ? 't-freezer' : 't-pantry'}">${item.tag}</span></div>`;
+  for (const [id, s] of Object.entries(state.stocked)) html += `<div class="g-stocked dynamic" onclick="removeFromStocked('${id}')"><span>${s.name}</span><span class="g-tag t-moved">moved ✕</span></div>`;
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function renderItem(section, nameOrId, note, isExtra, displayName) {
+  const key = isExtra ? 'extra_' + nameOrId : itemKey(section, nameOrId);
+  const isChecked = !!state.checked[key];
+  const name = displayName || nameOrId;
+  const noteHtml = note ? `<div class="g-note">${note}</div>` : '';
+  return `<div class="grocery-item${isChecked ? ' checked' : ''}" data-key="${key}" data-name="${name.replace(/"/g,'&quot;')}" data-extra="${isExtra ? nameOrId : ''}" data-section="${section.replace(/"/g,'&quot;')}" onclick="toggleItem(this)" ontouchstart="startLongPress(this)" ontouchend="cancelLongPress()" ontouchmove="cancelLongPress()" onmousedown="startLongPress(this)" onmouseup="cancelLongPress()" onmouseleave="cancelLongPress()"><div class="g-check">${isChecked ? '✓' : ''}</div><div><div class="g-name">${name}</div>${noteHtml}</div></div>`;
+}
+
+function sectionEmoji(s) {
+  const map = { "Buy Today — Tonight's Queso": '⚡', "Sam's Club": '🛒', "Walmart": '🛍', "Everything Else": '🧺', "Other": '➕' };
+  return map[s] || '📦';
+}
+
+async function toggleItem(el) {
+  if (longPressTimer) return;
+  const key = el.dataset.key, isChecked = el.classList.contains('checked');
+  if (isChecked) { delete state.checked[key]; } else { state.checked[key] = true; }
+  renderGroceryList(); setStatus('Saving...', 'syncing');
+  if (isChecked) { await fbDelete(`checked/${key}`); } else { await fbPatch('checked', { [key]: true }); }
+  setStatus('✓ Synced', 'synced');
+}
+
+async function addItem(input) {
+  const val = input.value.trim(); if (!val) return;
+  const section = input.dataset.section || 'Other', id = Date.now().toString();
+  setStatus('Saving...', 'syncing'); state.extras[id] = { name: val, section };
+  await fbPatch('extras', { [id]: { name: val, section } }); input.value = ''; renderGroceryList(); setStatus('✓ Synced', 'synced');
+}
+
+function startLongPress(el) { cancelLongPress(); longPressTimer = setTimeout(() => { longPressTimer = null; activeItemEl = el; activeItemKey = el.dataset.key; document.getElementById('action-sheet-title').textContent = el.dataset.name; document.getElementById('action-sheet').classList.add('show'); document.getElementById('overlay').classList.add('show'); }, 600); }
+function cancelLongPress() { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } }
+function closeActionSheet() { document.getElementById('action-sheet').classList.remove('show'); document.getElementById('overlay').classList.remove('show'); activeItemKey = null; activeItemEl = null; }
+
+async function moveToStocked() {
+  if (!activeItemEl) return;
+  const name = activeItemEl.dataset.name, key = activeItemEl.dataset.key, extraId = activeItemEl.dataset.extra, id = Date.now().toString();
+  setStatus('Saving...', 'syncing'); state.stocked[id] = { name }; await fbPatch('stocked', { [id]: { name } });
+  if (extraId) { delete state.extras[extraId]; await fbDelete(`extras/${extraId}`); } else { state.removed[key] = true; await fbPatch('removed', { [key]: true }); }
+  delete state.checked[key]; await fbDelete(`checked/${key}`); closeActionSheet(); renderGroceryList(); setStatus('✓ Synced', 'synced');
+}
+
+async function deleteItem() {
+  if (!activeItemEl) return;
+  const key = activeItemEl.dataset.key, extraId = activeItemEl.dataset.extra;
+  setStatus('Saving...', 'syncing');
+  if (extraId) { delete state.extras[extraId]; await fbDelete(`extras/${extraId}`); } else { state.removed[key] = true; await fbPatch('removed', { [key]: true }); }
+  delete state.checked[key]; await fbDelete(`checked/${key}`); closeActionSheet(); renderGroceryList(); setStatus('✓ Synced', 'synced');
+}
+
+async function removeFromStocked(id) { if (!confirm('Move back to shopping list?')) return; delete state.stocked[id]; await fbDelete(`stocked/${id}`); renderGroceryList(); }
+
+function showTab(id, btn) { document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); document.getElementById('panel-' + id).classList.add('active'); btn.classList.add('active'); window.scrollTo(0, 0); }
+
+function goToDay(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active')); document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-menu').classList.add('active'); document.querySelector('.tab').classList.add('active');
+  const card = document.getElementById(id); if (!card) return;
+  setTimeout(() => { const top = card.getBoundingClientRect().top + window.scrollY - document.querySelector('.header').offsetHeight - 12; window.scrollTo({ top, behavior: 'smooth' }); card.style.borderColor = '#C2622D'; card.style.boxShadow = '0 0 0 3px rgba(194,98,45,0.15)'; setTimeout(() => { card.style.borderColor = ''; card.style.boxShadow = ''; }, 1400); }, 50);
+}
+
 loadAndRender();
 </script>
 </body>
