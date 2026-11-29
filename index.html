@@ -10,8 +10,8 @@
   :root {
     --bg: #FDFAF6; --card: #FFFFFF; --border: #EDE8E0; --text: #1C1917; --muted: #78716C;
     --accent: #C2622D; --accent-light: #FDF0E8; --green: #3D6B44; --green-light: #EAF2EB;
-    --blue: #2563A8; --blue-light: #EBF2FB; --smoke: #8B4513; --smoke-light: #FDF3EC;
-    --pork: #9B2335; --pork-light: #FDEEF0; --gold: #8B6914; --gold-light: #FDF8EC;
+    --blue: #2563A8; --blue-light: #EBF2FB; --pork: #9B2335; --pork-light: #FDEEF0;
+    --gold: #8B6914; --gold-light: #FDF8EC;
     --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -37,10 +37,10 @@
   .b-quick { background: #FEF3C7; color: #92400E; }
   .b-venison { background: var(--blue-light); color: var(--blue); }
   .b-chicken { background: var(--green-light); color: var(--green); }
+  .b-pork { background: var(--pork-light); color: var(--pork); }
   .b-soup { background: var(--accent-light); color: var(--accent); }
-  .b-out { background: var(--border); color: var(--muted); }
   .b-free { background: var(--border); color: var(--muted); }
-  .b-holiday { background: var(--gold-light); color: var(--gold); }
+  .b-flex { background: var(--gold-light); color: var(--gold); }
   .section-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 1.2rem 0 0.6rem; }
   .day-card { background: var(--card); border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; box-shadow: var(--shadow); border: 1px solid var(--border); transition: border-color 0.3s, box-shadow 0.3s; }
   .day-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); line-height: 1.2; }
@@ -97,7 +97,7 @@
 </head>
 <body>
 <div class="header">
-  <div class="header-top"><h1>Turner Family Meals</h1><span class="header-week">Nov 22 – Nov 28</span></div>
+  <div class="header-top"><h1>Turner Family Meals</h1><span class="header-week">Nov 29 – Dec 4</span></div>
   <div class="sync-status" id="sync-status">Connecting...</div>
   <div class="tabs">
     <button class="tab active" onclick="showTab('menu',this)">🗓 Menu</button>
@@ -108,104 +108,90 @@
 </div>
 
 <div class="panel active" id="panel-menu">
-  <p class="section-label">Nov 22–28 — Quick Look</p>
+  <p class="section-label">Nov 29 – Dec 4 — Quick Look</p>
   <div class="glance-grid">
-    <div class="glance-row" onclick="goToDay('sun22')"><div class="glance-day">Sun 22</div><div class="glance-meal">Chicken Queso Bake</div><span class="glance-badge b-chicken">🍗 Chicken</span></div>
-    <div class="glance-row" onclick="goToDay('mon23')"><div class="glance-day">Mon 23</div><div class="glance-meal">Tomato Basil Soup + Grilled Cheese</div><span class="glance-badge b-soup">🍅 Soup Night</span></div>
-    <div class="glance-row" onclick="goToDay('tue24')"><div class="glance-day">Tue 24</div><div class="glance-meal">Egg Roll in a Bowl · Turkey into Brine</div><span class="glance-badge b-venison">🥩 Venison</span></div>
-    <div class="glance-row" onclick="goToDay('wed25')"><div class="glance-day">Wed 25</div><div class="glance-meal">Thanksgiving Supper at the In-Laws</div><span class="glance-badge b-out">🚗 Out</span></div>
-    <div class="glance-row" onclick="goToDay('thu26')"><div class="glance-day">Thu 26</div><div class="glance-meal">Thanksgiving Lunch — Hosting</div><span class="glance-badge b-holiday">🦃 Thanksgiving</span></div>
-    <div class="glance-row" onclick="goToDay('fri27')"><div class="glance-day">Fri 27</div><div class="glance-meal">Open — Dad &amp; Tracy dinner (Fri or Sat)</div><span class="glance-badge b-free">⭐ TBD</span></div>
-    <div class="glance-row" onclick="goToDay('sat28')"><div class="glance-day">Sat 28</div><div class="glance-meal">Open — Dad &amp; Tracy dinner (Fri or Sat)</div><span class="glance-badge b-free">⭐ TBD</span></div>
+    <div class="glance-row" onclick="goToDay('sun29')"><div class="glance-day">Sun 29</div><div class="glance-meal">Cheeseburger Soup + Leftover Backstrap</div><span class="glance-badge b-soup">🍲 Leftovers</span></div>
+    <div class="glance-row" onclick="goToDay('mon30')"><div class="glance-day">Mon 30</div><div class="glance-meal">Shake &amp; Bake Chicken</div><span class="glance-badge b-chicken">🍗 Chicken</span></div>
+    <div class="glance-row" onclick="goToDay('tue1')"><div class="glance-day">Tue 1</div><div class="glance-meal">Chorizo &amp; Egg McMuffins</div><span class="glance-badge b-venison">🥩 Venison Chorizo</span></div>
+    <div class="glance-row" onclick="goToDay('wed2')"><div class="glance-day">Wed 2</div><div class="glance-meal">Iowa Chops or Tacos (swap by weather)</div><span class="glance-badge b-flex">🔀 Flex Night</span></div>
+    <div class="glance-row" onclick="goToDay('thu3')"><div class="glance-day">Thu 3</div><div class="glance-meal">Tacos or Iowa Chops (swap by weather)</div><span class="glance-badge b-flex">🔀 Flex Night</span></div>
+    <div class="glance-row" onclick="goToDay('fri4')"><div class="glance-day">Fri 4</div><div class="glance-meal">Open — maybe eating out</div><span class="glance-badge b-free">⭐ Open</span></div>
   </div>
 
   <p class="section-label">Daily Detail</p>
 
-  <div class="day-card" id="sun22">
-    <div class="day-name">Sunday</div><div class="day-date">November 22</div>
-    <div class="day-meal-name">Chicken Queso Bake</div>
+  <div class="day-card" id="sun29">
+    <div class="day-name">Sunday</div><div class="day-date">November 29</div>
+    <div class="day-meal-name">Cheeseburger Soup + Leftover Backstrap</div>
+    <div class="badges-row"><span class="badge b-soup">🍲 Leftovers</span></div>
+    <div class="day-detail">
+      <strong>Menu:</strong> Leftover cheeseburger soup · leftover backstrap · salad<br>
+      <strong>Bread:</strong> Sourdough from the pantry
+    </div>
+  </div>
+
+  <div class="day-card" id="mon30">
+    <div class="day-name">Monday</div><div class="day-date">November 30</div>
+    <div class="day-meal-name">Shake &amp; Bake Chicken</div>
     <div class="badges-row"><span class="badge b-chicken">Chicken breast</span></div>
     <div class="day-detail">
-      <strong>Ingredients:</strong> Chicken breast · Rotel · Black beans · Canned corn · Velveeta · Taco seasoning<br>
-      <strong>Method:</strong> Layer chicken in a baking dish · Mix Rotel, black beans, corn, cubed Velveeta and taco seasoning · Pour over the chicken · Bake at 375°F for 35–40 minutes until the chicken is cooked through and the cheese is bubbly<br>
-      <strong>Note:</strong> Chicken must be thawed. In a hurry, a 1.5 lb bag thaws in cold water in about 45–60 minutes.
+      <strong>Method:</strong> Coat the chicken in Shake &amp; Bake and bake until the center reaches 165&deg;F<br>
+      <strong>Sides:</strong> Rice pilaf · frozen broccoli<br>
+      <strong>Thaw:</strong> Chicken is already thawing
     </div>
+    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Monday night: move the chorizo to the fridge for Tuesday</span></div>
   </div>
 
-  <div class="day-card" id="mon23">
-    <div class="day-name">Monday</div><div class="day-date">November 23</div>
-    <div class="day-meal-name">Tomato Basil Soup + Grilled Cheese</div>
-    <div class="badges-row"><span class="badge b-soup">🍅 Home-canned soup</span></div>
+  <div class="day-card" id="tue1">
+    <div class="day-name">Tuesday</div><div class="day-date">December 1 — Teagan's dance 5:00–6:15 PM</div>
+    <div class="day-meal-name">Chorizo &amp; Egg McMuffins</div>
+    <div class="badges-row"><span class="badge b-venison">Venison chorizo</span></div>
     <div class="day-detail">
-      <strong>Soup:</strong> Home-canned tomato basil soup, heated through<br>
-      <strong>Grilled cheese:</strong> Sourdough · sliced Colby Jack · butter both sides · cast iron until golden
+      <strong>Eating after dance, around 6:30.</strong> Start cooking about 6:00.<br>
+      <strong>Chorizo:</strong> Mix 1 egg yolk or 1 Tbsp breadcrumbs per pound into the lean venison chorizo so it holds together · Shape into 2 oz patties and chill 20–30 min · Muffin-tin bake at 400&deg;F for 12–15 min to 160&deg;F, or crumble and cook it into the eggs · Blot the grease<br>
+      <strong>Build:</strong> Toasted English muffin · cheese slice · chorizo · egg · top<br>
+      <strong>Freeze the extras:</strong> Cool completely, wrap each in parchment or foil, freeze in a bag. Reheat from frozen in a damp paper towel, 60–90 sec in the microwave, until steaming hot (165&deg;F)<br>
+      <strong>Side:</strong> Fruit
     </div>
-    <div style="margin-top:0.4rem"><span class="thaw-note">🧊 Monday night: thaw 1 lb ground venison for Tuesday</span></div>
   </div>
 
-  <div class="day-card" id="tue24">
-    <div class="day-name">Tuesday</div><div class="day-date">November 24 — no dance tonight</div>
-    <div class="day-meal-name">Egg Roll in a Bowl</div>
-    <div class="badges-row"><span class="badge b-venison">Ground venison</span><span class="badge b-quick">⚡ One pan</span></div>
+  <div class="day-card" id="wed2">
+    <div class="day-name">Wednesday</div><div class="day-date">December 2 — flex night</div>
+    <div class="day-meal-name">Iowa Chops or Tacos — swap by weather</div>
+    <div class="badges-row"><span class="badge b-flex">🔀 Pick the nicer night for the chops</span></div>
     <div class="day-detail">
-      <strong>Per 1 lb venison + 14 oz coleslaw mix:</strong> 3 Tbsp soy sauce · 1 Tbsp sesame oil · 1 Tbsp jarred minced garlic · 1 tsp ground ginger or 1 Tbsp fresh grated · 1 Tbsp rice vinegar (optional) · ½ tsp black pepper · green onions to finish<br>
-      <strong>Method:</strong> Brown the venison and drain · Add garlic and ginger, 1 minute · Add coleslaw mix and soy sauce, 5–7 minutes until soft · Stir in sesame oil and vinegar at the end<br>
-      <strong>Serve:</strong> Over Minute rice · Sweet and sour sauce drizzle for the girls' bowls · No added salt, the soy sauce covers it
+      <strong>Iowa chops (the last pack, already thawing):</strong> Sous vide at 140&deg;F for 1½–3 hours · Pat very dry · Grill 1–2 min per side · Eat out on the deck<br>
+      <strong>Grilled baby potatoes:</strong> Halve them · Microwave with a splash of water 4–6 min, covered, until partly cooked · Toss with butter, garlic, salt, pepper and herbs · Double-layer foil packet · Grill 10–15 min, and start them before the chops<br>
+      <strong>Tacos:</strong> Regular tacos with the avocado if it holds up · No sides
     </div>
-    <div style="margin-top:0.5rem"><span class="prep-note">🦃 Tonight: put the turkey in the brine (confirm it is fully thawed, including the cavity; keep it under 40°F)</span></div>
+    <div style="margin-top:0.5rem"><span class="event-note">📅 SPEC and Strategic Plan meetings 2:00–4:00 PM — everyone is home in plenty of time</span></div>
   </div>
 
-  <div class="day-card" id="wed25">
-    <div class="day-name">Wednesday</div><div class="day-date">November 25 — no school</div>
-    <div class="day-meal-name">Thanksgiving Supper at the In-Laws</div>
-    <div class="badges-row"><span class="badge b-out">🚗 Out</span></div>
+  <div class="day-card" id="thu3">
+    <div class="day-name">Thursday</div><div class="day-date">December 3 — flex night</div>
+    <div class="day-meal-name">Tacos or Iowa Chops — swap by weather</div>
+    <div class="badges-row"><span class="badge b-flex">🔀 The other night from Wednesday</span></div>
     <div class="day-detail">
-      Nothing to cook at home tonight.
+      Whichever of the two did not happen Wednesday. See Wednesday for the chops and potato steps. Thawed chops keep fine in the fridge until Thursday.
     </div>
-    <div style="margin-top:0.5rem"><span class="prep-note">🦃 Before you leave: take the turkey out of the brine, rinse it, pat it very dry, and set it uncovered on a rack or tray in the fridge overnight</span></div>
-    <div style="margin-top:0.4rem"><span class="event-note">📅 Kinsley flu shot 1:30–2:30 PM</span></div>
   </div>
 
-  <div class="day-card" id="thu26">
-    <div class="day-name">Thursday</div><div class="day-date">November 26 — Thanksgiving, hosting about 7–8</div>
-    <div class="day-meal-name">Thanksgiving Lunch at Home</div>
-    <div class="badges-row"><span class="badge b-holiday">🦃 Turkey at noon</span></div>
+  <div class="day-card" id="fri4">
+    <div class="day-name">Friday</div><div class="day-date">December 4</div>
+    <div class="day-meal-name">Open — maybe eating out</div>
+    <div class="badges-row"><span class="badge b-free">⭐ Open</span></div>
     <div class="day-detail">
-      <strong>Turkey:</strong> Season lightly (the brine already salted it) · Oven at 325°F · Roughly 13 min per lb unstuffed, about 3 hours for a 14 lb bird · In the oven around 8:00–8:30 AM for a noon meal · Pull at 165°F in the thickest part of the thigh · Rest 30–45 minutes before carving<br>
-      <strong>Gravy (while the turkey rests):</strong> Butter + flour roux · whisk in pan drippings and unsalted broth · taste before adding any salt<br>
-      <strong>You're making:</strong> Turkey, gravy and corn casserole (Jiffy mix, creamed corn, canned corn, sour cream, butter, eggs)<br>
-      <strong>Guests bring:</strong> Sides and dessert<br>
-      <strong>Salad kit:</strong> From Sam's<br>
-      <strong>Dinner:</strong> Turkey sandwiches or leftovers, no cooking
+      Tyler is Christmas shopping with the girls while Kate is at Queens Favorite Things (5:00–10:00 PM). No meal planned.
     </div>
   </div>
 
-  <div class="day-card" id="fri27">
-    <div class="day-name">Friday</div><div class="day-date">November 27 — no school</div>
-    <div class="day-meal-name">Open — Dinner for Dad &amp; Tracy (Fri or Sat)</div>
-    <div class="badges-row"><span class="badge b-free">⭐ TBD</span></div>
-    <div class="day-detail">
-      <strong>Day not picked yet.</strong><br>
-      <strong>Ideas on the table:</strong> Leftover turkey with new sides · a venison centerpiece (sous vide backstrap at 131°F, seared in cast iron) · sushi practice (California roll with imitation crab, plus a veggie roll with cucumber, avocado, shredded carrot and cream cheese)
-    </div>
-  </div>
-
-  <div class="day-card" id="sat28">
-    <div class="day-name">Saturday</div><div class="day-date">November 28</div>
-    <div class="day-meal-name">Open — Dinner for Dad &amp; Tracy (Fri or Sat)</div>
-    <div class="badges-row"><span class="badge b-free">⭐ TBD</span></div>
-    <div class="day-detail">
-      If dinner is Saturday, the wreath class ends at 11:30 AM, which leaves the afternoon to cook.
-    </div>
-    <div style="margin-top:0.5rem"><span class="event-note">📅 Wreath class with Ally 9:00–11:30 AM, Kingston's Steakhouse</span></div>
-  </div>
-
-  <p class="section-label">Queued for the Week After Thanksgiving</p>
+  <p class="section-label">Coming Up</p>
   <div class="day-card">
-    <div class="day-meal-name">Coming up (Nov 29 – Dec 5)</div>
+    <div class="day-meal-name">Queued for later</div>
     <div class="day-detail">
-      🐟 Tuna &amp; noodles · last made July 20<br>
-      🍗 Shake &amp; Bake chicken
+      🐟 Tuna &amp; noodles<br>
+      🥪 Frisco melts<br>
+      🥩 Saturday Dec 5: not planned. Tyler is at the Raptors game 6:30–8:30 PM, and shotgun season opens
     </div>
   </div>
 
@@ -214,36 +200,36 @@
     <div class="day-meal-name">Rotation — pick any day</div>
     <div class="day-detail">
       🥪 Deli meat sandwiches<br>
-      🦃 Turkey sandwiches from the Thanksgiving leftovers<br>
+      🦃 Turkey sandwiches (chopped turkey in the freezer)<br>
       🌯 Deli meat wraps<br>
       🫓 Quesadillas<br>
       🥯 Mini bagels with toppings<br>
       🧀 Cottage cheese + snack packs + fruit<br>
-      🥦 Veggies with dill dip
+      🥦 Veggies with dill dip<br>
+      🍳 Chorizo &amp; egg McMuffins from the freezer
     </div>
   </div>
 </div>
 
 <div class="panel" id="panel-grocery">
-  <p class="section-label">Shopping List — Nov 22–28</p>
+  <p class="section-label">Shopping List — Nov 29 – Dec 4</p>
   <div id="grocery-list-container"><div class="loading">Loading list...</div></div>
 </div>
 
 <div class="panel" id="panel-reminders">
   <p class="section-label">Reminders</p>
-  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;">Site reminders only. Nothing is pushed to the calendar this week.</p>
-  <div class="reminder-card"><div class="reminder-icon">🛒</div><div><div class="reminder-time">Sun Nov 22 — Today</div><div class="reminder-text">Buy Rotel, black beans and canned corn for tonight's chicken queso bake</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Mon Nov 23 — Tonight</div><div class="reminder-text">Thaw 1 lb ground venison for Tuesday's egg roll in a bowl</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🦃</div><div><div class="reminder-time">Tue Nov 24 — Evening</div><div class="reminder-text">Put the turkey in the brine. Check that it is fully thawed, including the cavity, and keep it under 40°F</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🦃</div><div><div class="reminder-time">Wed Nov 25 — Before leaving for the in-laws</div><div class="reminder-text">Take the turkey out of the brine, rinse, pat very dry, and set it uncovered in the fridge overnight</div></div></div>
-  <div class="reminder-card"><div class="reminder-icon">🔥</div><div><div class="reminder-time">Thu Nov 26 — Morning</div><div class="reminder-text">Season the turkey lightly and get it in the oven at 325°F around 8:00–8:30 AM for a noon meal. Pull at 165°F in the thigh and rest 30–45 minutes while you make the gravy</div></div></div>
+  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.8rem;">Site reminders only. Nothing is pushed to the calendar.</p>
+  <div class="reminder-card"><div class="reminder-icon">🛒</div><div><div class="reminder-time">By Monday</div><div class="reminder-text">Buy the rice pilaf side for Monday's Shake &amp; Bake chicken. Also baby potatoes, tortillas, eggs and English muffins</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🧊</div><div><div class="reminder-time">Mon Nov 30 — Night</div><div class="reminder-text">Move the venison chorizo to the fridge for Tuesday</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🍳</div><div><div class="reminder-time">Tue Dec 1 — About 6:00 PM</div><div class="reminder-text">After dance, start the chorizo McMuffins. Eating around 6:30</div></div></div>
+  <div class="reminder-card"><div class="reminder-icon">🥩</div><div><div class="reminder-time">Wed Dec 2 or Thu Dec 3 — About 3:00 PM</div><div class="reminder-text">On the chops night, put the Iowa chops in the 140&deg;F bath for a 5:00 dinner. Start the potato packet on the grill before the chops</div></div></div>
 </div>
 
 <div class="panel" id="panel-archive">
   <p class="section-label">Past weeks</p>
-  <div class="week-archive-item">Nov 22–28, 2026 <span>Current ↑</span></div>
-  <div class="week-archive-item">Nov 7–20, 2026 <span>Previous</span></div>
-  <div class="week-archive-item">Week of Nov 1, 2026 <span>Earlier</span></div>
+  <div class="week-archive-item">Nov 29 – Dec 4, 2026 <span>Current ↑</span></div>
+  <div class="week-archive-item">Nov 22–28, 2026 <span>Previous</span></div>
+  <div class="week-archive-item">Nov 7–20, 2026 <span>Earlier</span></div>
   <div class="archive-note">Earlier weeks coming soon.</div>
   <div class="footer">Turner Family Meal Planning · Updated by Claude weekly</div>
 </div>
@@ -258,63 +244,33 @@
 
 <script>
 const DB_URL = 'https://turner-meals-default-rtdb.firebaseio.com';
-const WEEK_KEY = 'week/nov22_2026';
+const WEEK_KEY = 'week/nov29_2026';
 
 const BASE_ITEMS = {
-  "Buy Today — Tonight's Queso": [
-    { name: "Rotel", note: "Sunday chicken queso bake" },
-    { name: "Black beans", note: "Sunday chicken queso bake" },
-    { name: "Canned corn (for queso)", note: "Sunday chicken queso bake" },
+  "This Week": [
+    { name: "Rice pilaf side", note: "Monday Shake & Bake chicken. Buy by Monday" },
+    { name: "Baby potatoes (about 1½ lb)", note: "Grilled foil packet on the Iowa chops night" },
+    { name: "Tortillas", note: "Tacos" },
+    { name: "Eggs, 1 dozen", note: "Tuesday McMuffins" },
+    { name: "English muffins x2 packs", note: "Tuesday McMuffins" },
+    { name: "Fruit, whatever is on sale", note: "Tuesday side and lunches" },
   ],
-  "Sam's Club": [
-    { name: "Popcorn", note: "" },
-    { name: "Tortilla chips x2", note: "For work" },
-    { name: "Salad kit", note: "Thanksgiving day" },
-    { name: "Hawaiian rolls", note: "" },
-  ],
-  "Walmart": [
-    { name: "Fresh cucumber x3", note: "Sushi: California roll and veggie roll" },
-    { name: "Kikkoman rice vinegar 10 fl oz", note: "Sushi rice seasoning, also Tuesday egg roll in a bowl" },
-    { name: "Ocean's Halo sushi nori", note: "Sushi" },
-    { name: "Nishiki premium sushi rice 32 oz", note: "Sushi" },
-    { name: "Imitation crab x1 package", note: "California roll" },
-    { name: "Avocado x2", note: "Sushi" },
-    { name: "Shredded carrot", note: "Veggie roll" },
-    { name: "Bamboo rolling mat (if needed)", note: "Hand rolls don't need one" },
-  ],
-  "Everything Else": [
-    { name: "Basil paste", note: "" },
-    { name: "Sourdough loaf", note: "Monday grilled cheese" },
-    { name: "Bread", note: "" },
-    { name: "Sliced Colby Jack", note: "Monday grilled cheese" },
-    { name: "Unsalted chicken or turkey broth x2 cartons", note: "Thanksgiving gravy" },
-    { name: "Coleslaw mix", note: "Tuesday egg roll in a bowl" },
-    { name: "Fresh ginger", note: "Tuesday egg roll in a bowl" },
-    { name: "Sweet and sour sauce", note: "Tuesday, for the girls' bowls" },
-    { name: "Sour cream", note: "Thanksgiving corn casserole" },
-    { name: "Creamed corn", note: "Thanksgiving corn casserole" },
-    { name: "Canned corn (for corn casserole)", note: "Thanksgiving corn casserole" },
-    { name: "Jiffy mix", note: "Thanksgiving corn casserole" },
-    { name: "Eggs x2", note: "Thanksgiving corn casserole" },
-    { name: "Cinnamon rolls", note: "" },
-    { name: "Mint chocolate chip ice cream", note: "" },
-    { name: "Fruit", note: "" },
-    { name: "Veggies", note: "" },
-    { name: "Dill dip", note: "" },
-    { name: "Swedish Fish", note: "" },
+  "Buy When On Sale": [
+    { name: "Iowa chops (Fareway)", note: "The last pack is being used this week. Not needed now" },
   ],
 };
 
 const BASE_STOCKED = [
-  { name: "Ground venison", tag: "freezer" },
-  { name: "Chicken breast", tag: "freezer" },
-  { name: "Home-canned tomato basil soup", tag: "pantry" },
-  { name: "Velveeta", tag: "pantry" },
-  { name: "Taco seasoning", tag: "pantry" },
-  { name: "Soy sauce + sesame oil", tag: "pantry" },
-  { name: "Butter", tag: "pantry" },
-  { name: "Flour", tag: "pantry" },
-  { name: "Block cream cheese", tag: "pantry" },
+  { name: "Shake & Bake mix", tag: "pantry" },
+  { name: "Chicken breast (5 bags)", tag: "freezer" },
+  { name: "Frozen broccoli", tag: "freezer" },
+  { name: "Iowa chops (last pack, thawing)", tag: "freezer" },
+  { name: "Venison chorizo", tag: "freezer" },
+  { name: "Chopped cooked turkey (1 lb 2 oz)", tag: "freezer" },
+  { name: "Sourdough", tag: "pantry" },
+  { name: "Cheese slices", tag: "pantry" },
+  { name: "Breadcrumbs", tag: "pantry" },
+  { name: "Avocado", tag: "pantry" },
 ];
 
 let state = { checked: {}, extras: {}, stocked: {}, removed: {} };
@@ -357,7 +313,7 @@ function renderGroceryList() {
       ...sectionExtras.map(([id, e]) => ({ key: 'extra_' + id, html: renderItem('extra', id, '', true, e.name) }))
     ];
     for (const item of [...allItems.filter(i => !state.checked[i.key]), ...allItems.filter(i => state.checked[i.key])]) html += item.html;
-    html += `<div class="add-row"><input class="add-input" type="text" placeholder="Add to ${section.replace(/"/g, '')}..." data-section="${section.replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;
+    html += `<div class="add-row"><input class="add-input" type="text" placeholder="Add to ${section}..." data-section="${section}" onkeydown="if(event.key==='Enter')addItem(this)"><button class="add-btn" onclick="addItem(this.previousElementSibling)">+</button></div></div>`;
   }
   const uncatItems = Object.entries(state.extras).filter(([id, e]) => e.section === 'Other').map(([id, e]) => ({ key: 'extra_' + id, html: renderItem('extra', id, '', true, e.name) }));
   html += `<div class="grocery-section"><div class="grocery-section-title">➕ Other / Extras</div>`;
@@ -379,7 +335,7 @@ function renderItem(section, nameOrId, note, isExtra, displayName) {
 }
 
 function sectionEmoji(s) {
-  const map = { "Buy Today — Tonight's Queso": '⚡', "Sam's Club": '🛒', "Walmart": '🛍', "Everything Else": '🧺', "Other": '➕' };
+  const map = { "This Week": '🛒', "Buy When On Sale": '🏷', "Other": '➕' };
   return map[s] || '📦';
 }
 
